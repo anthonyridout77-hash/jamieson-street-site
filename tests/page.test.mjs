@@ -29,7 +29,7 @@ try {
   const caps = await page.$$eval('figure.render', fs => fs.map(f => f.querySelector('figcaption')?.textContent || ''));
   check(caps.length >= 5 && caps.every(c => c.includes("Artist's impression")), 'every render captioned');
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 8000 }).catch(() => {});
   const broken = await page.$$eval('img', is => is.filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.currentSrc || i.src));
   check(broken.length === 0, `all images load (${broken.join(', ')})`);
   check(errors.length === 0, `no page errors (${errors.join('; ')})`);

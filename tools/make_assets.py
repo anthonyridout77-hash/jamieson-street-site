@@ -7,7 +7,8 @@ OUT='assets'
 # page -> (name, crop box as fractions x0,y0,x1,y1)
 RENDERS={41:('hero',(0.167,0,0.943,1)),40:('street',(0.167,0,0.943,1)),42:('garden',(0.167,0,0.943,1)),
          43:('entry',(0.0,0,0.943,1)),24:('massing',(0.04,0.37,0.50,0.745)),  # elevation drawing only; reference photo excluded
-         1:('cover',(0.507,0,1.0,0.885)),29:('south',(0.0,0.20,0.94,0.815))}
+         1:('cover',(0.507,0,1.0,0.885)),29:('south',(0.0,0.20,0.94,0.815)),
+         4:('aerial',(0.0,0.182,0.937,0.893))}  # p4 oblique aerial: site outlined, river and CBD beyond
 # p33 material palette: six photo tiles (x0,x1 as page fractions), shared y band
 MATS=[('brick',0.0,0.175),('concrete',0.176,0.360),('batten',0.362,0.519),('perf',0.522,0.671),('glass',0.674,0.828),('board',0.831,0.94)]
 IDS=['G01','101','102','103','201','202','203']
@@ -55,4 +56,17 @@ def main(arg):
                 im=whiten(im.crop((int(0.36*W),int(0.06*H),W,int(0.90*H))))
                 im=im.resize((1400,round(im.height*1400/im.width)),Image.LANCZOS) if im.width>1400 else im
                 im.save(f'{OUT}/plan-{id_}.webp','WEBP',quality=80)
-if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else 'all')
+def map_rings():
+    # The sales-kit Google Maps underlay with the booklet's walking rings (250/500/1000 m) and site pin baked in.
+    im=Image.open('/mnt/project-files/sales-kit/src/img/map-google.jpg').convert('RGB'); k=im.width/297
+    d=ImageDraw.Draw(im); cx,cy=143.3*k,100.0*k; ink=(39,39,39)
+    import math
+    for r in (21.6,43.3,86.6):
+        R=r*k; n=int(2*math.pi*R/14)
+        for i in range(0,n,2): d.arc((cx-R,cy-R,cx+R,cy+R),360*i/n,360*(i+1)/n,fill=ink,width=4)
+    R=4.2*k; d.ellipse((cx-R,cy-R,cx+R,cy+R),fill=(138,117,89),outline=(243,241,236),width=8)
+    for w in (800,1600): save(im,f'map-{w}',w,82)
+if __name__=='__main__':
+    a=sys.argv[1] if len(sys.argv)>1 else 'all'
+    if a in ('all','map'): map_rings()
+    if a!='map': main(a)
