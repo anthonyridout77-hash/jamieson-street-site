@@ -18,6 +18,10 @@ try {
   const bad = text.match(/nine|river view|secure parking|alderley|breathe|luxur|oasis|nestled|century-old/i);
   check(!bad, `no forbidden word (found "${bad?.[0]}")`);
   check(!text.includes('$'), 'no $ in text');
+  const unsourced = text.match(/timber batten|deep edges|deep verandahs|raised floors|on foot|walking/i);
+  check(!unsourced, `no unsourced copy (found "${unsourced?.[0]}")`);
+  check(/outside Australia/.test(text), 'collection notice mentions overseas storage');
+  check(!/Developer\s*Harbour/.test(text), 'Harbour Street labelled seller, not developer');
   for (const id of ['homes-diagram','homes-list','home-sheet','filter-beds','filter-level','homes-count','register-form','home-select','form-status','sticky-register'])
     check(await page.locator('#' + id).count() === 1, `#${id} exists`);
   // every <figure> with a render image is captioned

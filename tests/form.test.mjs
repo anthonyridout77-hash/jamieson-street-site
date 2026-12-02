@@ -3,13 +3,16 @@ import { serve } from './serve.mjs';
 const srv = await serve(); const browser = await chromium.launch();
 let failed = 0; const check = (ok, msg) => { if (!ok) { failed++; console.log('FAIL', msg); } };
 const FS = /formspree\.io/;
-async function open({ id = 'testid', status = 200, vp = { width: 1280, height: 900 } } = {}) {
+async function open({ id = 'testid', status = 200, vp = { width: 1280, height: 900 }, timeoutMs = null } = {}) {
   const page = await browser.newPage({ viewport: vp, reducedMotion: 'reduce' });
+  if (timeoutMs) await page.addInitScript(ms => { window.FORM_TIMEOUT_MS = ms; }, timeoutMs);
   const sent = [];
   await page.route(FS, async r => {
     sent.push({ url: r.request().url(), body: JSON.parse(r.request().postData() || '{}'), headers: r.request().headers() });
     if (status === 'down') return r.abort('failed');
-    await r.fulfill({ status, contentType: 'application/json', body: status === 200 ? '{"ok":true}' : '{"errors":[{"message":"Server error"}]}' });
+    if (status === 'hang') return; // never answer
+    if (status === 422 && sent.length > 1) return r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    await r.fulfill({ status, contentType: 'application/json', body: status === 200 ? '{"ok":true}' : status === 422 ? '{"errors":[{"field":"email","message":"should be an email"}]}' : '{"errors":[{"message":"Server error"}]}' });
   });
   await page.route(/^https?:\/\/(?!127\.0\.0\.1|formspree\.io)/, r => r.abort());
   await page.route('**/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `export const FORMSPREE_ID = ${JSON.stringify(id)};` }));
@@ -102,6 +105,46 @@ try {
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500);
     check(!(await page.locator('#sticky-register').evaluate(s => s.classList.contains('is-shown'))), 'sticky hidden on hero');
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll');
+  }
+
+  { // review fix: consent errors are per form
+    const { page, sent } = await open();
+    await page.fill('#q-name', 'Q'); await page.fill('#q-email', 'q@example.com');
+    await page.click('#quick-form button[type=submit]');
+    await page.fill('#f-first', 'Test'); await page.fill('#f-email', 'test@example.com');
+    await page.click('#register-form button[type=submit]');
+    check(sent.length === 0, 'no request without consent');
+    check((await page.locator('#register-form').innerText()).includes('Tick the box'), 'full form shows its own consent error');
+    check((await page.locator('#quick-form').innerText()).includes('Tick the box'), 'quick strip keeps its consent error');
+    const ids = await page.$$eval('.field-err', es => es.map(e => e.id));
+    check(new Set(ids).size === ids.length, `error ids unique (${ids})`);
+  }
+  { // review fix: 4xx explains, retry revalidates and sends corrected data
+    const { page, sent } = await open({ status: 422 });
+    await fillFull(page); await page.check('#register-form input[name=consent]');
+    await page.click('#register-form button[type=submit]'); await page.waitForTimeout(300);
+    const s = await status(page);
+    check(!/connection/i.test(s) && /couldn't send/i.test(s), `4xx message does not blame connection (${s})`);
+    await page.fill('#f-email', 'fixed@example.com');
+    await page.locator('#form-status button').click(); await page.waitForTimeout(300);
+    check(sent.length === 2 && sent[1].body.email === 'fixed@example.com', `retry sends corrected email (${sent[1]?.body.email})`);
+    check((await status(page)).includes('Thanks'), 'retry succeeds');
+  }
+  { // review fix: hung request times out with retry
+    const { page } = await open({ status: 'hang', timeoutMs: 600 });
+    await fillFull(page); await page.check('#register-form input[name=consent]');
+    await page.click('#register-form button[type=submit]'); await page.waitForTimeout(1200);
+    check(/couldn't send/i.test(await status(page)), 'timeout shows error');
+    check(!(await page.locator('#register-form button[type=submit]').isDisabled()), 'submit re-enabled after timeout');
+  }
+  { // review fix: before JS is ready, forms can't GET personal data into the URL
+    const html = await (await fetch(srv.url)).text();
+    for (const id of ['register-form', 'quick-form']) {
+      const tag = html.match(new RegExp(`<form id="${id}"[^>]*>`))?.[0] || '';
+      check(/method="post"/.test(tag), `${id} method=post`);
+      const form = html.slice(html.indexOf(tag)); const btn = form.match(/<button[^>]*type="submit"[^>]*>/)?.[0] || '';
+      check(/\sdisabled/.test(btn), `${id} submit disabled until script ready`);
+    }
   }
 } finally { await browser.close(); srv.close(); }
 console.log(failed ? `form: ${failed} failed` : 'form: all passed'); process.exit(failed ? 1 : 0);

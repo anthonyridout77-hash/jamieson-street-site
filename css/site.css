@@ -181,10 +181,10 @@ figure.render figcaption,figure.drawing figcaption{font-size:.82rem;color:var(--
 /* materials */
 .mat-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .swatches{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
-.swatches li{display:grid;gap:4px}
+.swatches li{display:grid;gap:4px;min-width:0;align-content:start}
 .swatches b{font-weight:500;margin-top:12px}
 .swatches li>span:last-child{font-size:.9rem;color:var(--muted)}
-.sw{display:block;aspect-ratio:4/3;border:1px solid var(--line)}
+.sw{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line)}
 .sw-brick{background:repeating-linear-gradient(0deg,transparent 0 17px,#e6d3c2 17px 19px),repeating-linear-gradient(90deg,#c27652 0 44px,#e6d3c2 44px 46px),#c27652}
 .sw-concrete{background:radial-gradient(circle at 30% 40%,rgba(0,0,0,.04),transparent 40%),radial-gradient(circle at 70% 70%,rgba(0,0,0,.035),transparent 35%),#e3e5e4}
 .sw-batten{background:repeating-linear-gradient(90deg,#b98a62 0 10px,#2f3a29 10px 16px)}

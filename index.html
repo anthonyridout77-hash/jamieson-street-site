@@ -36,7 +36,7 @@
   <figure class="render hero-media">
     <picture>
       <source type="image/webp" srcset="assets/render-hero-800.webp 800w, assets/render-hero-1600.webp 1600w" sizes="100vw">
-      <img src="assets/render-hero-1600.jpg" srcset="assets/render-hero-800.jpg 800w, assets/render-hero-1600.jpg 1600w" sizes="100vw" width="1600" height="1160" alt="The building at dusk behind weeping willows: lit timber batten screens on two upper floors above a terracotta brick base">
+      <img src="assets/render-hero-1600.jpg" srcset="assets/render-hero-800.jpg 800w, assets/render-hero-1600.jpg 1600w" sizes="100vw" width="1600" height="1160" alt="The building at dusk behind weeping willows: lit aluminium batten screens on two upper floors above a terracotta brick base">
     </picture>
     <figcaption>Artist's impression</figcaption>
   </figure>
@@ -55,13 +55,13 @@
 <section class="quick" aria-labelledby="quick-title">
   <div class="wrap">
     <h2 id="quick-title" class="quick-title">Hear first when floor plans and pricing are released.</h2>
-    <form id="quick-form" class="quick-form" novalidate>
+    <form id="quick-form" class="quick-form" method="post" novalidate>
       <label class="sr" for="q-name">Your name</label>
       <input id="q-name" name="first_name" autocomplete="name" placeholder="Your name" required>
       <label class="sr" for="q-email">Email</label>
       <input id="q-email" name="email" type="email" autocomplete="email" placeholder="Email" required>
       <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-glow" type="submit">Register interest</button>
+      <button class="btn btn-glow" type="submit" disabled>Register interest</button>
       <label class="quick-consent"><input type="checkbox" name="consent" required> I agree to the <a href="#collection">collection notice</a>.</label>
       <p class="form-msg" id="quick-status" role="status" aria-live="polite"></p>
     </form>
@@ -73,7 +73,7 @@
     <h2 id="house-title">A Queenslander, kept</h2>
     <div class="house-intro">
       <p class="lede-serif">A timber Queenslander, identified as potentially pre-1911, is being moved here from 24 Hampton Street, East Brisbane. It sits at Level 1 on a terracotta brick base facing Jamieson Street, and becomes part of the four-bedroom home, 101.</p>
-      <p class="lede">The new building is designed around it by Loucas Zahos Architects: timber batten screens, deep verandahs and willows along the street, with the brick base enclosing the car park below.</p>
+      <p class="lede">The new building is designed around it by Loucas Zahos Architects: aluminium batten screens, verandahs and willows along the street, with the brick base enclosing the car park below.</p>
     </div>
     <div class="house-grid">
       <figure class="drawing">
@@ -84,7 +84,7 @@
         <figcaption>Street elevation from the DA design report. The Queenslander is on the right, raised on the brick base. Indicative.</figcaption>
       </figure>
       <ul class="points">
-        <li><h3>Learning from the Queenslander</h3><p>The design report takes its cues from the house itself: raised floors, verandahs and screens that filter sun and keep air moving.</p></li>
+        <li><h3>Learning from the Queenslander</h3><p>The design report starts from the house itself: the cottage is sited to the street, and the new homes borrow its verandahs and open, breezy circulation.</p></li>
         <li><h3>Air through every home</h3><p>Open walkways and verandahs are planned for cross-ventilation, so homes can open to the breeze on more than one side.</p></li>
         <li><h3>Planted edges</h3><p>166 m² of deep planting with large subtropical trees, and a landscaped trellis entry, by LAUDink.</p></li>
       </ul>
@@ -174,7 +174,7 @@
     </div>
     <ul class="swatches">
       <li><span class="sw sw-brick" aria-hidden="true"></span><b>Domain terracotta brick</b><span>The base and car park enclosure</span></li>
-      <li><span class="sw sw-concrete" aria-hidden="true"></span><b>White concrete</b><span>Floor slabs and deep edges</span></li>
+      <li><span class="sw sw-concrete" aria-hidden="true"></span><b>White concrete</b><span>Floor slabs</span></li>
       <li><span class="sw sw-batten" aria-hidden="true"></span><b>Aluminium batten screens</b><span>Bifold screens to the balconies</span></li>
       <li><span class="sw sw-perf" aria-hidden="true"></span><b>Perforated green aluminium</b><span>The garage door</span></li>
       <li><span class="sw sw-glass" aria-hidden="true"></span><b>Glass brick</b><span>Bathroom walls</span></li>
@@ -185,10 +185,10 @@
 
 <section class="section night" id="bulimba" aria-labelledby="bulimba-title">
   <div class="wrap">
-    <h2 id="bulimba-title">Bulimba, on foot</h2>
+    <h2 id="bulimba-title">Bulimba, close by</h2>
     <p class="lede">65–67 Jamieson Street is about 4 km from the Brisbane CBD, a short walk from Oxford Street.</p>
     <figure class="walk">
-      <div class="walk-line" role="img" aria-label="Walking distances from the site: Oxford Street District Centre about 360 metres, Bulimba Riverside Park about 465 metres, Bulimba ferry terminal about 860 metres, Brisbane CBD about 4 kilometres">
+      <div class="walk-line" role="img" aria-label="Distances from the site: Oxford Street District Centre about 360 metres, Bulimba Riverside Park about 465 metres, Bulimba ferry terminal about 860 metres, Brisbane CBD about 4 kilometres">
         <span class="walk-stop site" style="--at:0"><b>Jamieson Street</b><span>65–67</span></span>
         <span class="walk-stop" style="--at:.4186"><b>Oxford Street District Centre</b><span>~360 m</span></span>
         <span class="walk-stop" style="--at:.5407"><b>Bulimba Riverside Park</b><span>~465 m</span></span>
@@ -205,7 +205,7 @@
   <div class="wrap team-grid">
     <h2 id="team-title">Who is behind it</h2>
     <dl class="credits">
-      <div><dt>Developer</dt><dd>Harbour Street Development Pty Ltd, as trustee</dd></div>
+      <div><dt>Seller and applicant</dt><dd>Harbour Street Development Pty Ltd, as trustee</dd></div>
       <div><dt>Builder</dt><dd>GAC / Geocal Constructions</dd></div>
       <div><dt>Architect</dt><dd>Loucas Zahos Architects</dd></div>
       <div><dt>Landscape architect</dt><dd>LAUDink</dd></div>
@@ -220,7 +220,7 @@
       <h2 id="register-title">Register interest</h2>
       <p class="lede">Tell us which home you like and how to reach you. We'll be in touch as floor plans, pricing and inspection times are released.</p>
     </div>
-    <form id="register-form" class="form" novalidate>
+    <form id="register-form" class="form" method="post" novalidate>
       <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
       <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name"></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -259,7 +259,7 @@
       <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent full"><input type="checkbox" name="consent" value="yes" required> <span>I agree to my details being collected as set out in the <a href="#collection">collection notice</a>.</span></label>
       <div class="submit full">
-        <button class="btn btn-glow" type="submit">Register interest</button>
+        <button class="btn btn-glow" type="submit" disabled>Register interest</button>
         <p id="form-status" class="form-msg" role="status" aria-live="polite"></p>
       </div>
     </form>
@@ -272,7 +272,7 @@
     <p class="foot-mark">Jamieson Street</p>
     <p>65–67 Jamieson Street, Bulimba QLD 4171</p>
     <p class="disclaimer">A development application for this project was lodged with Brisbane City Council on 30 November 2026 and has not yet been approved. Designs, areas, images and descriptions on this page are indicative only and subject to approval and change. Images are artist's impressions. Areas come from the DA unit schedule and are approximate. Nothing on this page is an offer or a contract.</p>
-    <p class="disclaimer" id="collection"><b>Collection notice.</b> Harbour Street Development Pty Ltd (ACN 140 144 869), as trustee, collects the details you send through this page to answer your enquiry and to send you updates about this project. Your details reach us through Formspree, an online form service. We don't sell your details. To see, correct or remove them, reply to any email we send you.</p>
+    <p class="disclaimer" id="collection"><b>Collection notice.</b> Harbour Street Development Pty Ltd (ACN 140 144 869), as trustee, collects the details you send through this page to answer your enquiry and to send you updates about this project. Your details reach us through Formspree, an online form service based in the United States, so they may be stored outside Australia. We don't sell your details. To see, correct or remove them, reply to any email we send you.</p>
     <p>Seller: Harbour Street Development Pty Ltd, as trustee. Builder: GAC / Geocal Constructions.</p>
   </div>
 </footer>
