@@ -6,7 +6,7 @@ KIT='/mnt/project-files/sales-kit/02-Jamieson-St-Floor-Plans-DRAFT.pdf'
 OUT='assets'
 # page -> (name, crop box as fractions x0,y0,x1,y1)
 RENDERS={41:('hero',(0.167,0,0.943,1)),40:('street',(0.167,0,0.943,1)),42:('garden',(0.167,0,0.943,1)),
-         43:('entry',(0.0,0,0.943,1)),24:('massing',(0.0,0.43,0.943,1))}
+         43:('entry',(0.0,0,0.943,1)),24:('massing',(0.04,0.37,0.50,0.745))}  # elevation drawing only; reference photo excluded
 IDS=['G01','101','102','103','201','202','203']
 def page(pdf,n,dpi,tmp):
     base=os.path.join(tmp,f'p{n}')
@@ -20,7 +20,7 @@ def main(arg):
     with tempfile.TemporaryDirectory() as tmp:
         if arg in ('all','renders'):
             for n,(name,(a,b,c,d)) in RENDERS.items():
-                im=page(DR,n,220,tmp); W,H=im.size
+                im=page(DR,n,400 if name=='massing' else 220,tmp); W,H=im.size
                 im=im.crop((int(a*W),int(b*H),int(c*W),int(d*H)))
                 for w in (800,1600): save(im,f'render-{name}-{w}',w,78 if w==1600 else 80)
         if arg in ('all','plans'):
