@@ -79,18 +79,6 @@ try {
     check(sent.length === 0, 'test mode sends nothing');
     check((await status(page)).includes('Test mode: not sent'), 'test mode text');
   }
-  { // quick strip
-    const { page, sent } = await open();
-    await page.fill('#q-name', 'Quick Person'); await page.fill('#q-email', 'q@example.com');
-    await page.click('#quick-form button[type=submit]');
-    check(sent.length === 0, 'quick strip needs consent');
-    await page.check('#quick-form input[name=consent]');
-    await page.click('#quick-form button[type=submit]');
-    await page.waitForTimeout(300);
-    check(sent.length === 1 && sent[0].body.source === 'quick-strip', 'quick strip source');
-    check(sent[0]?.body.first_name === 'Quick Person' && sent[0]?.body.email === 'q@example.com' && sent[0]?.body._subject === 'Jamieson Street enquiry: general', 'quick strip fields');
-    check((await page.locator('#quick-status').innerText()).includes("Thanks, we've got your details."), 'quick success');
-  }
   { // phone: sticky bar never covers submit
     const { page } = await open({ vp: { width: 390, height: 844 } });
     const btn = page.locator('#register-form button[type=submit]');
@@ -100,24 +88,18 @@ try {
       const hit = await btn.evaluate(b => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return b === e || b.contains(e); });
       check(hit, `submit not covered (${pos})`);
     }
-    await page.evaluate(() => scrollTo(0, document.getElementById('homes').offsetTop)); await page.waitForTimeout(500);
+    await page.evaluate(() => scrollTo(0, document.getElementById('residences').offsetTop)); await page.waitForTimeout(500);
     check(await page.locator('#sticky-register').evaluate(s => s.classList.contains('is-shown')), 'sticky shows mid-page');
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500);
     check(!(await page.locator('#sticky-register').evaluate(s => s.classList.contains('is-shown'))), 'sticky hidden on hero');
     check(await page.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll');
   }
 
-  { // review fix: consent errors are per form
-    const { page, sent } = await open();
-    await page.fill('#q-name', 'Q'); await page.fill('#q-email', 'q@example.com');
-    await page.click('#quick-form button[type=submit]');
-    await page.fill('#f-first', 'Test'); await page.fill('#f-email', 'test@example.com');
+  { // error ids are unique and sit next to their field
+    const { page } = await open();
     await page.click('#register-form button[type=submit]');
-    check(sent.length === 0, 'no request without consent');
-    check((await page.locator('#register-form').innerText()).includes('Tick the box'), 'full form shows its own consent error');
-    check((await page.locator('#quick-form').innerText()).includes('Tick the box'), 'quick strip keeps its consent error');
     const ids = await page.$$eval('.field-err', es => es.map(e => e.id));
-    check(new Set(ids).size === ids.length, `error ids unique (${ids})`);
+    check(ids.length === 3 && new Set(ids).size === 3, `three unique error ids (${ids})`);
   }
   { // review fix: 4xx explains, retry revalidates and sends corrected data
     const { page, sent } = await open({ status: 422 });
@@ -139,7 +121,7 @@ try {
   }
   { // review fix: before JS is ready, forms can't GET personal data into the URL
     const html = await (await fetch(srv.url)).text();
-    for (const id of ['register-form', 'quick-form']) {
+    for (const id of ['register-form']) {
       const tag = html.match(new RegExp(`<form id="${id}"[^>]*>`))?.[0] || '';
       check(/method="post"/.test(tag), `${id} method=post`);
       const form = html.slice(html.indexOf(tag)); const btn = form.match(/<button[^>]*type="submit"[^>]*>/)?.[0] || '';

@@ -1,4 +1,4 @@
-// Register-interest forms (quick strip + full form) posting to Formspree, plus the phone sticky bar.
+// The enquiry form posting to Formspree, plus the phone sticky bar.
 import { FORMSPREE_ID } from './config.js';
 
 const $ = id => document.getElementById(id);
@@ -37,7 +37,7 @@ const consent = i => i.checked ? '' : 'Tick the box to agree to the collection n
 function payload(form, source) {
   const v = n => (form.elements[n]?.value ?? '').trim();
   const box = n => form.elements[n]?.checked ? 'yes' : 'no';
-  const home = source === 'full-form' ? v('home') : ($('home-select').value || '');
+  const home = v('home');
   return {
     first_name: v('first_name'), last_name: v('last_name'), email: v('email'), phone: v('phone'),
     buyer_type: form.querySelector('input[name=buyer_type]:checked')?.value || '',
@@ -100,8 +100,6 @@ function wire(form, statusEl, source, rules) {
 
 wire($('register-form'), $('form-status'), 'full-form',
   [['first_name', required('Enter your first name.')], ['email', email], ['consent', consent]]);
-wire($('quick-form'), $('quick-status'), 'quick-strip',
-  [['first_name', required('Enter your name.')], ['email', email], ['consent', consent]]);
 
 // Phone sticky bar: shown between the hero and the register section, never over the form.
 const sticky = $('sticky-register');
