@@ -8,7 +8,7 @@ export const HOMES = [
   h('G01', 'Garden home', 'Ground', 'C1', 'N/W', 3, 2, 2, 139, 92, 'Garden + patio',
     'The only ground-level home, with its own garden and patio.'),
   h('101', 'The Queenslander home', 'Level 1', 'House', 'E/N/W', 4, 2, 3, 231, 30, 'Balcony',
-    'Includes the relocated Queenslander, identified as potentially pre-1911, set on the brick base.'),
+    'Includes the relocated Queenslander, identified as potentially pre-1911, to be set on the brick base.'),
   h('102', 'Home 102', 'Level 1', 'C2', 'W/N', 3, 2, 2, 158, 20, 'Balcony'),
   h('103', 'Home 103', 'Level 1', 'C3', 'W/S', 3, 2, 2, 152, 18, 'Balcony'),
   h('201', 'Home 201', 'Level 2', 'C4', 'E/S', 3, 2, 2, 155, 17, 'Balcony'),
